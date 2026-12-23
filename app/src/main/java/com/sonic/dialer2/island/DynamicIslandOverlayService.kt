@@ -32,6 +32,7 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.sonic.dialer2.DialerApplication
 import com.sonic.dialer2.telecom.CallStateRepository
 import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
 
 /**
  * Optional floating Dynamic Island overlay window shown over games/apps ONLY when:
@@ -168,7 +169,7 @@ class DynamicIslandOverlayService : Service(), LifecycleOwner, ViewModelStoreOwn
                         ).coerceIn(12, 900)
 
                         runCatching {
-                            wm.updateViewLayout(view, overlayParams)
+                            wm.updateViewLayout(this@apply, overlayParams)
                         }
                     },
                     onAnswer = { CallStateRepository.answer() },
